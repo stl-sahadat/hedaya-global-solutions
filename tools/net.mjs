@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const ver = await (await fetch('http://127.0.0.1:9333/json/version')).json();
+const b = await puppeteer.connect({ browserWSEndpoint: ver.webSocketDebuggerUrl, defaultViewport: null });
+const p = await b.newPage();
+await p.setViewport({width:1440,height:900}); await p.setCacheEnabled(false);
+p.on('request', r => { const t=r.resourceType(); if (t==='xhr'||t==='fetch'||t==='other'||t==='document') console.log('REQ', t, r.method(), r.url().slice(0,180)); });
+p.on('response', r => { if (r.status()>=400) console.log('BAD', r.status(), r.url().slice(0,180)); });
+p.on('pageerror', e => console.log('PAGEERROR', e.message.slice(0,120)));
+await p.goto(process.argv[2], {waitUntil:'networkidle2', timeout:45000}).catch(e=>console.log('nav',e.message));
+await new Promise(r=>setTimeout(r,4000));
+await p.close(); await b.disconnect();

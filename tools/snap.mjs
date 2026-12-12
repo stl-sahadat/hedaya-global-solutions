@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import puppeteer from 'puppeteer-core';
+const [url, out, wait='3500'] = process.argv.slice(2);
+const ver = await (await fetch('http://127.0.0.1:9333/json/version')).json();
+const b = await puppeteer.connect({ browserWSEndpoint: ver.webSocketDebuggerUrl, defaultViewport: null });
+const p = await b.newPage(); await p.setViewport({width:1440,height:900}); await p.setCacheEnabled(false);
+await p.goto(url, {waitUntil:'domcontentloaded', timeout:45000}).catch(e=>console.log('nav',e.message));
+await new Promise(r=>setTimeout(r, Number(wait)));
+const html = await p.evaluate(()=>document.documentElement.outerHTML);
+fs.writeFileSync(out, html);
+console.log('saved', out, html.length);
+await p.close(); await b.disconnect();

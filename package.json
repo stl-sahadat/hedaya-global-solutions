@@ -1,0 +1,19 @@
+{
+  "name": "hedaya-careguide-local-replica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full local reverse-engineered replicas of hgspro.com and careguidebd.com",
+  "type": "module",
+  "scripts": {
+    "start": "node start.mjs",
+    "hgs": "node server.mjs build/hgs 4173",
+    "care": "node server.mjs build/care 4174",
+    "rebuild:hgs": "node tools/rebuild.mjs hgs https://hgspro.com noshim",
+    "rebuild:care": "node tools/rebuild.mjs care https://careguidebd.com noshim",
+    "verify:hgs": "node tools/sweep.mjs hgs http://127.0.0.1:4173 compare 3",
+    "verify:care": "node tools/sweep.mjs care http://127.0.0.1:4174 compare 2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

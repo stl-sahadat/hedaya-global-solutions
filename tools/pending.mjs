@@ -1,0 +1,14 @@
+import puppeteer from 'puppeteer-core';
+const ver = await (await fetch('http://127.0.0.1:9333/json/version')).json();
+const b = await puppeteer.connect({ browserWSEndpoint: ver.webSocketDebuggerUrl, defaultViewport: null });
+const p = await b.newPage(); await p.setViewport({width:1440,height:900}); await p.setCacheEnabled(false);
+const inflight = new Map();
+p.on('request', r => inflight.set(r.url(), Date.now()));
+p.on('requestfinished', r => inflight.delete(r.url()));
+p.on('requestfailed', r => inflight.delete(r.url()));
+const errs=[]; p.on('pageerror', e=>errs.push(e.message.slice(0,100)));
+await p.goto('http://localhost:4173/', {waitUntil:'domcontentloaded', timeout:45000});
+await new Promise(r=>setTimeout(r,9000));
+console.log('pending', [...inflight.keys()].slice(0,8));
+console.log('errors', errs);
+await p.close(); await b.disconnect();

@@ -1,0 +1,18 @@
+import puppeteer from 'puppeteer-core';
+const ver = await (await fetch('http://127.0.0.1:9333/json/version')).json();
+const b = await puppeteer.connect({ browserWSEndpoint: ver.webSocketDebuggerUrl, defaultViewport: null });
+const p = await b.newPage(); await p.setViewport({width:1440,height:900}); await p.setCacheEnabled(false);
+const errs=[]; p.on('pageerror', e=>errs.push(e.message.slice(0,100)));
+await p.goto('http://127.0.0.1:4173/mvp-cost-calculator', {waitUntil:'domcontentloaded', timeout:45000}).catch(()=>{});
+await new Promise(r=>setTimeout(r,3000));
+const step1 = await p.evaluate(()=>document.body.innerText.slice(0,300).replace(/\s+/g,' '));
+console.log('step1:', step1.slice(0,160));
+const picked = await p.evaluate(()=>{ const r=document.querySelector('input[type=radio][name=goal]'); if(r){ r.click(); r.dispatchEvent(new Event('change',{bubbles:true})); return true;} return false; });
+await new Promise(r=>setTimeout(r,400));
+const next = await p.evaluate(()=>{ const b=[...document.querySelectorAll('button')].find(x=>/next/i.test(x.innerText)); if(b){b.click(); return true;} return false; });
+await new Promise(r=>setTimeout(r,900));
+const step2 = await p.evaluate(()=>document.body.innerText.slice(0,300).replace(/\s+/g,' '));
+console.log('picked', picked, 'next', next);
+console.log('step2:', step2.slice(0,160));
+console.log('errors', errs.slice(0,2));
+await p.close(); await b.disconnect();

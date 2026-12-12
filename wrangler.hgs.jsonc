@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hedaya-global",
+  "main": "workers/hgs-worker.mjs",
+  "compatibility_date": "2026-12-12",
+  "assets": {
+    "directory": "./build/hgs",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "none",
+    "html_handling": "none"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}
