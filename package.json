@@ -1,17 +1,25 @@
 {
-  "name": "hedaya-careguide-local-replica",
-  "version": "1.0.0",
+  "name": "hedaya-global-solutions",
+  "version": "2.0.0",
   "private": true,
-  "description": "Full local reverse-engineered replicas of hgspro.com and careguidebd.com",
-  "type": "module",
+  "description": "Hedaya Global Solutions (hgspro.com) - Next.js App Router, TypeScript, and MySQL web application",
   "scripts": {
-    "start": "node start.mjs",
-    "hgs": "node server.mjs build/hgs 4173",
-    "care": "node server.mjs build/care 4174",
-    "rebuild:hgs": "node tools/rebuild.mjs hgs https://hgspro.com noshim",
-    "rebuild:care": "node tools/rebuild.mjs care https://careguidebd.com noshim",
-    "verify:hgs": "node tools/sweep.mjs hgs http://127.0.0.1:4173 compare 3",
-    "verify:care": "node tools/sweep.mjs care http://127.0.0.1:4174 compare 2"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.5",
+    "next": "^15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
   },
   "engines": {
     "node": ">=20"

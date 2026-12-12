@@ -1,9 +1,7 @@
 node_modules/
-tools/node_modules/
-mirror/
-mirror_raw/
-shots/
+.next/
+out/
+.env
+.env.local
 .DS_Store
-.server-*.log
-data/*.jsonl
 .wrangler/
